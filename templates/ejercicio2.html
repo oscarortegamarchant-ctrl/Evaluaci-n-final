@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de sesión</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 50px; }
+        .caja { max-width: 500px; margin: auto; background: white; padding: 30px; border: 1px solid #ccc; border-radius: 5px; }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 15px; text-align: center; color: #444; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; padding: 10px; width: 100%; margin-top: 20px; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+        .mensaje { margin-top: 20px; font-size: 16px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Inicio de sesión</h2>
+        <form method="POST">
+            <label>Ingresa tu nombre</label>
+            <input type="text" name="usuario" required>
+
+            <label>Ingresa tu contraseña</label>
+            <input type="password" name="contrasena" required>
+
+            <button type="submit">Verificar</button>
+        </form>
+
+        {% if mensaje %}
+        <p class="mensaje">{{ mensaje }}</p>
+        {% endif %}
+        <br>
+        <a href="/">Volver al Menú</a>
+    </div>
+</body>
+</html>

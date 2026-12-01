@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculo de compras</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 50px; }
+        .caja { max-width: 500px; margin: auto; background: white; padding: 30px; border: 1px solid #ccc; border-radius: 5px; }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 15px; text-align: center; color: #444; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; padding: 10px; width: 100%; margin-top: 20px; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+        .resultado { margin-top: 20px; font-size: 16px; }
+        .error { color: red; margin-top: 15px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Calculo de compras</h2>
+        <form method="POST">
+            <label>Ingresa tu nombre</label>
+            <input type="text" name="nombre" required>
+
+            <label>Ingresa tu edad</label>
+            <input type="number" name="edad" min="0" required>
+
+            <label>Ingresa la cantidad de tarros de pintura a comprar</label>
+            <input type="number" name="cantidad" min="0" required>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if resultado %}
+        <div class="resultado">
+            <p>Nombre del cliente: ${{ resultado.nombre }}</p>
+            <p>Total sin descuento: ${{ resultado.total_sin_desc }}</p>
+            <p>El descuento es : ${{ resultado.descuento }}</p>
+            <p>El total a pagar es de : ${{ resultado.total_a_pagar }}</p>
+        </div>
+        {% endif %}
+        <br>
+        <a href="/">Volver al Menú</a>
+    </div>
+</body>
+</html>
